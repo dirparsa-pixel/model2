@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آموزش علوم پایه نهم - سیستم سطح‌بندی هوشمند</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Vazir', 'Segoe UI', 'Shabnam', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        @font-face {
+            font-family: 'Vazir';
+            src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/Vazir.woff2') format('woff2');
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f9f3ff 0%, #f0e6ff 100%);
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+            min-height: 100vh;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%239C27B0' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(156, 39, 176, 0.15);
+            padding: 30px;
+            border: 2px solid #e1bee7;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(to right, #6a1b9a, #9c27b0, #ce93d8);
+        }
+        
+        h1 {
+            color: #6a1b9a;
+            text-align: center;
+            margin-top: 0;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f3e5f5;
+            font-size: 28px;
+            position: relative;
+            font-weight: 700;
+        }
+        
+        h1::after {
+            content: "🌙";
+            position: absolute;
+            left: 20px;
+            top: 0;
+            font-size: 30px;
+        }
+        
+        .description {
+            background-color: #f9f3ff;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            border-right: 5px solid #9c27b0;
+            font-size: 16px;
+            color: #4a148c;
+            line-height: 1.7;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(156, 39, 176, 0.08);
+        }
+        
+        .subject-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+            justify-content: center;
+            padding: 10px;
+            background-color: #f9f3ff;
+            border-radius: 15px;
+            border: 2px solid #e1bee7;
+        }
+        
+        .subject-tab {
+            padding: 12px 25px;
+            background-color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid #ce93d8;
+            font-weight: bold;
+            color: #6a1b9a;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 120px;
+            box-shadow: 0 3px 6px rgba(156, 39, 176, 0.1);
+        }
+        
+        .subject-tab:hover {
+            background-color: #f3e5f5;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(156, 39, 176, 0.2);
+        }
+        
+        .subject-tab.active {
+            background: linear-gradient(135deg, #9c27b0, #6a1b9a);
+            color: white;
+            border-color: #6a1b9a;
+            box-shadow: 0 5px 15px rgba(156, 39, 176, 0.3);
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 15px;
+            background-color: #f3e5f5;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            border: 2px solid #e1bee7;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+        
+        .stat-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(156, 39, 176, 0.15);
+        }
+        
+        .stat-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #9c27b0;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: #6a1b9a;
+            margin-top: 5px;
+            font-weight: 500;
+        }
+        
+        .level-indicator {
+            background: linear-gradient(to right, #f3e5f5, #e1bee7);
+            padding: 18px 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            border: 2px solid #ce93d8;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 10px rgba(156, 39, 176, 0.1);
+        }
+        
+        .level-info {
+            flex: 1;
+        }
+        
+        .level-name {
+            font-weight: bold;
+            color: #6a1b9a;
+            font-size: 18px;
+            margin-right: 10px;
+        }
+        
+        .level-desc {
+            color: #7b1fa2;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+        
+        .level-number {
+            background: linear-gradient(135deg, #9c27b0, #7b1fa2);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 4px 8px rgba(156, 39, 176, 0.3);
+        }
+        
+        .exercise-container {
+            background-color: #fefbff;
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            border: 3px solid #f3e5f5;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 6px 15px rgba(156, 39, 176, 0.08);
+        }
+        
+        .exercise-type {
+            display: inline-block;
+            background: linear-gradient(135deg, #ce93d8, #9c27b0);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-size: 15px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(156, 39, 176, 0.2);
+        }
+        
+        .exercise {
+            font-size: 22px;
+            font-weight: 600;
+            color: #4a148c;
+            margin: 25px 0;
+            padding: 25px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.05);
+            line-height: 1.8;
+            text-align: right;
+            border-right: 5px solid #e1bee7;
+        }
+        
+        .diagram {
+            max-width: 100%;
+            height: auto;
+            margin: 20px 0;
+            border-radius: 12px;
+            border: 3px solid #e1bee7;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .options-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .option-btn {
+            padding: 20px;
+            font-size: 16px;
+            border: 2px solid #d1c4e9;
+            border-radius: 12px;
+            background-color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 80px;
+            color: #4a148c;
+            font-weight: 500;
+        }
+        
+        .option-btn:hover {
+            background-color: #f3e5f5;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(156, 39, 176, 0.15);
+            border-color: #9c27b0;
+        }
+        
+        .answer-input {
+            width: 100%;
+            max-width: 500px;
+            padding: 18px;
+            font-size: 18px;
+            text-align: center;
+            border: 3px solid #d1c4e9;
+            border-radius: 12px;
+            margin: 25px 0;
+            outline: none;
+            transition: all 0.3s;
+            background-color: white;
+            color: #4a148c;
+            font-weight: 500;
+        }
+        
+        .answer-input:focus {
+            border-color: #9c27b0;
+            box-shadow: 0 0 0 4px rgba(156, 39, 176, 0.2);
+        }
+        
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 16px 35px;
+            font-size: 16px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            min-width: 170px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #9c27b0, #7b1fa2);
+            color: white;
+        }
+        
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #7b1fa2, #6a1b9a);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(156, 39, 176, 0.3);
+        }
+        
+        .hint-btn {
+            background: linear-gradient(135deg, #ba68c8, #ab47bc);
+            color: white;
+        }
+        
+        .hint-btn:hover {
+            background: linear-gradient(135deg, #ab47bc, #9c27b0);
+            transform: translateY(-5px);
+        }
+        
+        .reset-btn {
+            background-color: white;
+            color: #6a1b9a;
+            border: 2px solid #ce93d8;
+        }
+        
+        .reset-btn:hover {
+            background-color: #f3e5f5;
+            transform: translateY(-5px);
+        }
+        
+        .feedback {
+            padding: 22px;
+            border-radius: 12px;
+            margin: 25px 0;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+            font-size: 17px;
+            animation: fadeIn 0.5s;
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .correct {
+            background-color: #f1f8e9;
+            color: #2e7d32;
+            border-right: 5px solid #4caf50;
+            display: block;
+        }
+        
+        .incorrect {
+            background-color: #ffebee;
+            color: #c62828;
+            border-right: 5px solid #f44336;
+            display: block;
+        }
+        
+        .hint {
+            background-color: #fff8e1;
+            color: #ff8f00;
+            border-right: 5px solid #ffc107;
+            margin-top: 20px;
+            font-size: 16px;
+            display: none;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: right;
+            line-height: 1.7;
+            animation: slideIn 0.5s;
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.08);
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(-20px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .progress-bar {
+            height: 14px;
+            background-color: #e1bee7;
+            border-radius: 7px;
+            margin-top: 35px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(to right, #9c27b0, #6a1b9a, #4a148c);
+            width: 0%;
+            transition: width 0.8s ease;
+        }
+        
+        .instructions {
+            background-color: #f9f3ff;
+            padding: 22px;
+            border-radius: 15px;
+            margin-top: 35px;
+            font-size: 14px;
+            color: #6a1b9a;
+            border: 2px dashed #ce93d8;
+            text-align: right;
+        }
+        
+        .science-tip {
+            background-color: #e8eaf6;
+            padding: 18px;
+            border-radius: 12px;
+            margin: 20px 0;
+            font-size: 15px;
+            color: #3949ab;
+            border-right: 5px solid #5c6bc0;
+            text-align: right;
+            display: none;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+        
+        .topic-icon {
+            font-size: 24px;
+            margin-left: 10px;
+        }
+        
+        .islamic-pattern {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            opacity: 0.05;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .pattern-top-right {
+            top: 20px;
+            left: 20px;
+            background: radial-gradient(circle, #9c27b0 2px, transparent 2px);
+            background-size: 30px 30px;
+        }
+        
+        .pattern-bottom-left {
+            bottom: 20px;
+            right: 20px;
+            background: radial-gradient(circle, #6a1b9a 2px, transparent 2px);
+            background-size: 30px 30px;
+        }
+        
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+                border-radius: 20px;
+            }
+            
+            .exercise {
+                font-size: 18px;
+                padding: 20px;
+            }
+            
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+            
+            .stat-item {
+                padding: 12px;
+            }
+            
+            .stat-value {
+                font-size: 26px;
+            }
+            
+            .button-container {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+            }
+            
+            .options-container {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .subject-tabs {
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding-bottom: 10px;
+                flex-wrap: nowrap;
+            }
+            
+            .subject-tab {
+                min-width: 100px;
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+            
+            .level-indicator {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .level-number {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="islamic-pattern pattern-top-right"></div>
+        <div class="islamic-pattern pattern-bottom-left"></div>
+        
+        <div class="content-wrapper">
+            <h1>آموزش علوم پایه نهم - سیستم سطح‌بندی هوشمند</h1>
+            
+            <div class="description">
+                <p>📚 سلام دانش‌آموز عزیز! این برنامه به شما کمک می‌کند تا مباحث علوم نهم را به خوبی یاد بگیرید. تمرینات با سطح ساده شروع می‌شود و اگر پاسخ صحیح بدهید، به سطح بالاتر می‌روید. اگر پاسخ اشتباه بدهید، تمرین ساده‌تری دریافت خواهید کرد.</p>
+            </div>
+            
+            <div class="subject-tabs" id="subject-tabs">
+                <!-- تب‌های دروس اینجا ایجاد می‌شوند -->
+            </div>
+            
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-value" id="correct-count">0</div>
+                    <div class="stat-label">پاسخ صحیح</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="incorrect-count">0</div>
+                    <div class="stat-label">پاسخ اشتباه</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="level-number">1</div>
+                    <div class="stat-label">سطح فعلی</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="total-questions">0</div>
+                    <div class="stat-label">تعداد تمرینات</div>
+                </div>
+            </div>
+            
+            <div class="level-indicator">
+                <div class="level-info">
+                    <span>سطح فعلی: </span>
+                    <span class="level-name" id="current-level">مباحث ساده علوم</span>
+                    <div class="level-desc" id="level-description">آشنایی با مفاهیم پایه</div>
+                </div>
+                <div class="level-number">سطح <span id="level-display">1</span> از 7</div>
+            </div>
+            
+            <div class="exercise-container">
+                <div class="exercise-type" id="exercise-type">
+                    <span id="topic-icon" class="topic-icon">🔬</span>
+                    <span id="exercise-topic">فیزیک</span>
+                </div>
+                
+                <div class="exercise" id="exercise-text">
+                    کدام گزینه در مورد ویژگی‌های فلزات صحیح است؟
+                </div>
+                
+                <div id="diagram-container" style="display: none;">
+                    <!-- تصاویر و نمودارها اینجا نمایش داده می‌شوند -->
+                </div>
+                
+                <div class="options-container" id="options-container">
+                    <!-- گزینه‌ها اینجا ساخته می‌شوند -->
+                </div>
+                
+                <div id="input-container" style="display: none;">
+                    <input type="text" class="answer-input" id="answer-input" placeholder="پاسخ خود را وارد کنید...">
+                </div>
+                
+                <div class="science-tip" id="science-tip">
+                    <!-- نکته علمی اینجا نمایش داده می‌شود -->
+                </div>
+                
+                <div class="feedback" id="feedback"></div>
+                <div class="hint" id="hint-text"></div>
+            </div>
+            
+            <div class="button-container">
+                <button class="submit-btn" id="submit-btn">
+                    <span>✅</span>
+                    بررسی پاسخ
+                </button>
+                <button class="hint-btn" id="hint-btn">
+                    <span>💡</span>
+                    راهنمایی
+                </button>
+                <button class="reset-btn" id="reset-btn">
+                    <span>🔄</span>
+                    شروع مجدد
+                </button>
+            </div>
+            
+            <div class="progress-bar">
+                <div class="progress" id="progress-bar"></div>
+            </div>
+            
+            <div class="instructions">
+                <p><strong>📋 راهنمای استفاده از سیستم:</strong></p>
+                <p>1. ابتدا موضوع درسی مورد نظر خود را از بالای صفحه انتخاب کنید (فیزیک، شیمی، زیست‌شناسی، زمین‌شناسی).</p>
+                <p>2. با دقت به سوال توجه کنید و پاسخ مناسب را انتخاب یا وارد کنید.</p>
+                <p>3. دکمه "بررسی پاسخ" را بزنید تا پاسخ شما بررسی شود.</p>
+                <p>4. اگر مشکل دارید، دکمه "راهنمایی" را بزنید تا نکات آموزشی نمایش داده شود.</p>
+                <p>5. سیستم به طور خودکار سطح شما را بر اساس پاسخ‌های صحیح و اشتباه تنظیم می‌کند.</p>
+                <p>6. برای شروع مجدد از ابتدا، دکمه "شروع مجدد" را بزنید.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // موضوعات درسی علوم نهم
+        const subjects = [
+            { id: 'physics', name: 'فیزیک', icon: '⚛️', color: '#9c27b0' },
+            { id: 'chemistry', name: 'شیمی', icon: '🧪', color: '#7b1fa2' },
+            { id: 'biology', name: 'زیست‌شناسی', icon: '🌿', color: '#6a1b9a' },
+            { id: 'geology', name: 'زمین‌شناسی', icon: '🌎', color: '#4a148c' }
+        ];
+
+        // سطوح مختلف آموزشی
+        const levels = [
+            {
+                name: "مباحث ساده علوم",
+                description: "آشنایی با مفاهیم پایه",
+                generateExercise: (subjectId) => {
+                    const exercises = {
+                        physics: [
+                            {
+                                question: 'کدام یک از موارد زیر نمونه‌ای از انرژی پتانسیل است؟',
+                                options: ["نور خورشید", "آب پشت سد", "صدای بلندگو", "گرمای اتو"],
+                                answer: "آب پشت سد",
+                                hint: "انرژی پتانسیل، انرژی ذخیره شده در اجسام به دلیل موقعیت یا شرایط آنهاست. آب پشت سد به دلیل ارتفاعش انرژی پتانسیل گرانشی دارد.",
+                                type: "choice",
+                                topic: "فیزیک"
+                            },
+                            {
+                                question: 'واحد اندازه‌گیری نیرو چیست؟',
+                                options: ["وات", "نیوتن", "ژول", "پاسکال"],
+                                answer: "نیوتن",
+                                hint: "نیوتن واحد نیرو در سیستم SI است. وات واحد توان، ژول واحد انرژی و پاسکال واحد فشار است.",
+                                type: "choice",
+                                topic: "فیزیک"
+                            }
+                        ],
+                        chemistry: [
+                            {
+                                question: 'کدام گزینه از عناصر شیمیایی است؟',
+                                options: ["آب", "شکر", "آهن", "نمک"],
+                                answer: "آهن",
+                                hint: "عنصر ماده‌ای است که نمی‌توان آن را به مواد ساده‌تر تجزیه کرد. آهن یک عنصر است در حالی که آب، شکر و نمک ترکیب شیمیایی هستند.",
+                                type: "choice",
+                                topic: "شیمی"
+                            },
+                            {
+                                question: 'عدد اتمی نشان‌دهنده چیست؟',
+                                options: ["تعداد نوترون‌ها", "تعداد پروتون‌ها", "تعداد الکترون‌ها", "جرم اتم"],
+                                answer: "تعداد پروتون‌ها",
+                                hint: "عدد اتمی برابر با تعداد پروتون‌های هسته اتم است. این عدد هویت عنصر را مشخص می‌کند.",
+                                type: "choice",
+                                topic: "شیمی"
+                            }
+                        ],
+                        biology: [
+                            {
+                                question: 'ساختار اصلی سازنده همه موجودات زنده چیست؟',
+                                options: ["بافت", "سلول", "اندام", "مولکول"],
+                                answer: "سلول",
+                                hint: "سلول واحد ساختار و عملکرد همه موجودات زنده است. نظریه سلولی یکی از اصول مهم زیست‌شناسی است.",
+                                type: "choice",
+                                topic: "زیست‌شناسی"
+                            },
+                            {
+                                question: 'کدام گزینه از اندامک‌های سلول است؟',
+                                options: ["مغز", "ریه", "میتوکندری", "معده"],
+                                answer: "میتوکندری",
+                                hint: "میتوکندری اندامک سلولی است که وظیفه تولید انرژی را بر عهده دارد. مغز، ریه و معده اندام‌های بدن هستند نه اندامک‌های سلولی.",
+                                type: "choice",
+                                topic: "زیست‌شناسی"
+                            }
+                        ],
+                        geology: [
+                            {
+                                question: 'سخت‌ترین ماده معدنی طبیعی چیست؟',
+                                options: ["الماس", "طلا", "کوارتز", "فیروزه"],
+                                answer: "الماس",
+                                hint: "الماس با درجه سختی 10 در مقیاس موهس، سخت‌ترین ماده معدنی طبیعی شناخته شده است.",
+                                type: "choice",
+                                topic: "زمین‌شناسی"
+                            },
+                            {
+                                question: 'کدام یک از سنگ‌های زیر آذرین است؟',
+                                options: ["مرمر", "گرانیت", "سنگ آهک", "سنگ رستی"],
+                                answer: "گرانیت",
+                                hint: "سنگ‌های آذرین از سرد شدن و انجماد ماگما به وجود می‌آیند. گرانیت یک سنگ آذرین درونی است.",
+                                type: "choice",
+                                topic: "زمین‌شناسی"
+                            }
+                        ]
+                    };
+                    const subjectExercises = exercises[subjectId] || exercises.physics;
+                    return subjectExercises[Math.floor(Math.random() * subjectExercises.length)];
+                }
+            },
+            {
+                name: "کاربرد مفاهیم پایه",
+                description: "درک کاربرد مفاهیم در زندگی روزمره",
+                generateExercise: (subjectId) => {
+                    const exercises = {
+                        physics: [
+                            {
+                                question: 'چرا هنگام رانندگی در جاده خیس، توقف خودرو طولانی‌تر است؟',
+                                options: [
+                                    "به دلیل کاهش اصطکاک",
+                                    "به دلیل افزایش جرم خودرو",
+                                    "به دلیل کاهش نیروی موتور",
+                                    "به دلیل افزایش دمای ترمز"
+                                ],
+                                answer: "به دلیل کاهش اصطکاک",
+                                hint: "آب بین لاستیک و جاده قرار می‌گیرد و باعث کاهش اصطکاک می‌شود. اصطکاک کمتر به معنای نیروی ترمز کمتر و مسافت توقف طولانی‌تر است.",
+                                type: "choice",
+                                topic: "فیزیک"
+                            }
+                        ],
+                        chemistry: [
+                            {
+                                question: 'چرا مواد غذایی در یخچال دیرتر فاسد می‌شوند؟',
+                                options: [
+                                    "یخچال نور را جذب می‌کند",
+                                    "دمای پایین سرعت واکنش‌های شیمیایی را کاهش می‌دهد",
+                                    "یخچال اکسیژن را حذف می‌کند",
+                                    "یخچال باکتری‌ها را می‌کشد"
+                                ],
+                                answer: "دمای پایین سرعت واکنش‌های شیمیایی را کاهش می‌دهد",
+                                hint: "با کاهش دما، سرعت واکنش‌های شیمیایی و فعالیت آنزیم‌هایی که باعث فساد مواد غذایی می‌شوند، کاهش می‌یابد.",
+                                type: "choice",
+                                topic: "شیمی"
+                            }
+                        ],
+                        biology: [
+                            {
+                                question: 'چرا در ارتفاعات بالا تنفس مشکل‌تر است؟',
+                                options: [
+                                    "به دلیل کاهش فشار هوا",
+                                    "به دلیل افزایش دمای هوا",
+                                    "به دلیل کاهش رطوبت هوا",
+                                    "به دلیل افزایش غلظت اکسیژن"
+                                ],
+                                answer: "به دلیل کاهش فشار هوا",
+                                hint: "در ارتفاعات بالا فشار هوا کمتر است، بنابراین مولکول‌های اکسیژن کمتری در هر نفس وارد ریه‌ها می‌شود.",
+                                type: "choice",
+                                topic: "زیست‌شناسی"
+                            }
+                        ],
+                        geology: [
+                            {
+                                question: 'چرا در مناطق آتشفشانی خاک حاصلخیز است؟',
+                                options: [
+                                    "به دلیل وجود گدازه",
+                                    "به دلیل مواد معدنی غنی در خاکستر آتشفشانی",
+                                    "به دلیل گرمای زمین",
+                                    "به دلیل نفوذپذیری خاک"
+                                ],
+                                answer: "به دلیل مواد معدنی غنی در خاکستر آتشفشانی",
+                                hint: "خاکستر آتشفشانی سرشار از مواد معدنی مانند پتاسیم، فسفر و سایر عناصر غذایی مورد نیاز گیاهان است.",
+                                type: "choice",
+                                topic: "زمین‌شناسی"
+                            }
+                        ]
+                    };
+                    const subjectExercises = exercises[subjectId] || exercises.physics;
+                    return subjectExercises[Math.floor(Math.random() * subjectExercises.length)];
+                }
+            },
+            {
+                name: "تفسیر داده‌ها",
+                description: "تحلیل و تفسیر اطلاعات و نمودارها",
+                generateExercise: (subjectId) => {
+                    const exercises = {
+                        physics: [
+                            {
+                                question: 'اگر جسمی با سرعت ثابت حرکت کند، کدام گزینه درست است؟',
+                                options: [
+                                    "شتاب آن صفر است",
+                                    "نیروی خالص به آن وارد نمی‌شود",
+                                    "هر دو گزینه الف و ب",
+                                    "هیچکدام"
+                                ],
+                                answer: "هر دو گزینه الف و ب",
+                                hint: "طبق قانون اول نیوتن، اگر جسمی با سرعت ثابت حرکت کند، شتاب آن صفر است و نیروی خالص وارد بر آن صفر است.",
+                                type: "choice",
+                                topic: "فیزیک"
+                            }
+                        ],
+                        chemistry: [
+                            {
+                                question: 'اگر PH یک محلول 3 باشد، این محلول چیست؟',
+                                options: ["اسیدی قوی", "اسیدی ضعیف", "بازی قوی", "خنثی"],
+                                answer: "اسیدی قوی",
+                                hint: "مقیاس PH از 0 تا 14 است. اعداد کمتر از 7 اسیدی هستند و هرچه عدد کوچکتر باشد، اسید قوی‌تر است.",
+                                type: "choice",
+                                topic: "شیمی"
+                            }
+                        ],
+                        biology: [
+                            {
+                                question: 'اگر گیاهی در نور کم رشد کند، کدام تغییر را نشان می‌دهد؟',
+                                options: [
+                                    "رشد سریع و برگ‌های بزرگ",
+                                    "رشد کند و فاصله بین‌بندها زیاد",
+                                    "رنگ سبز تیره برگ‌ها",
+                                    "تولید گل بیشتر"
+                                ],
+                                answer: "رشد کند و فاصله بین‌بندها زیاد",
+                                hint: "گیاهان در نور کم دچار عارضه‌ای به نام 'کشیدگی' می‌شوند که در آن ساقه‌ها بلند و باریک شده و فاصله بین‌بندها افزایش می‌یابد.",
+                                type: "choice",
+                                topic: "زیست‌شناسی"
+                            }
+                        ],
+                        geology: [
+                            {
+                                question: 'اگر سن لایه‌های رسوبی از پایین به بالا کاهش یابد، چه نتیجه‌ای می‌گیریم؟',
+                                options: [
+                                    "لایه‌های قدیمی‌تر در بالا هستند",
+                                    "چین‌خوردگی رخ داده است",
+                                    "لایه‌های جوان‌تر در بالا هستند",
+                                    "گسلش رخ داده است"
+                                ],
+                                answer: "لایه‌های جوان‌تر در بالا هستند",
+                                hint: "در رسوبات دست‌نخورده، لایه‌های قدیمی‌تر در زیر و لایه‌های جوان‌تر در بالا قرار دارند (اصل برهم‌نشینی).",
+                                type: "choice",
+                                topic: "زمین‌شناسی"
+                            }
+                        ]
+                    };
+                    const subjectExercises = exercises[subjectId] || exercises.physics;
+                    return subjectExercises[Math.floor(Math.random() * subjectExercises.length)];
+                }
+            },
+            {
+                name: "استدلال علمی",
+                description: "استدلال بر اساس اصول علمی",
+                generateExercise: (subjectId) => {
+                    const exercises = {
+                        physics: [
+                            {
+                                question: 'چرا در یک مدار سری، اگر یک لامپ بسوزد، بقیه لامپ‌ها نیز خاموش می‌شوند؟',
+                                options: [
+                                    "به دلیل کاهش ولتاژ",
+                                    "به دلیل قطع شدن جریان در کل مدار",
+                                    "به دلیل افزایش مقاومت",
+                                    "به دلیل کاهش روشنایی لامپ‌ها"
+                                ],
+                                answer: "به دلیل قطع شدن جریان در کل مدار",
+                                hint: "در مدار سری، جریان الکتریکی فقط یک مسیر دارد. اگر در هر نقطه مدار قطع شود، جریان در کل مدار قطع می‌شود.",
+                                type: "choice",
+                                topic: "فیزیک"
+                            }
+                        ],
+                        chemistry: [
+                            {
+                                question: 'چرا اتم‌ها در واکنش‌های شیمیایی ترکیب می‌شوند؟',
+                                options: [
+                                    "برای کاهش انرژی پتانسیل خود",
+                                    "برای رسیدن به آرایش الکترونی پایدار",
+                                    "هر دو گزینه الف و ب",
+                                    "هیچکدام"
+                                ],
+                                answer: "هر دو گزینه الف و ب",
+                                hint: "اتم‌ها برای رسیدن به آرایش الکترونی پایدار (مثل گازهای نجیب) و کاهش انرژی پتانسیل سیستم، با یکدیگر ترکیب می‌شوند.",
+                                type: "choice",
+                                topic: "شیمی"
+                            }
+                        ],
+                        biology: [
+                            {
+                                question: 'چرا در زنجیره غذایی، تعداد موجودات در هر سطح غذایی کاهش می‌یابد؟',
+                                options: [
+                                    "به دلیل کاهش انرژی در هر سطح",
+                                    "به دلیل رقابت شدید",
+                                    "به دلیل افزایش شکارچیان",
+                                    "به دلیل کاهش تولیدمثل"
+                                ],
+                                answer: "به دلیل کاهش انرژی در هر سطح",
+                                hint: "طبق قانون 10%، فقط حدود 10% انرژی از هر سطح غذایی به سطح بعدی منتقل می‌شود. بنابراین تعداد موجوداتی که می‌توانند در سطح بالاتر تغذیه کنند، محدود است.",
+                                type: "choice",
+                                topic: "زیست‌شناسی"
+                            }
+                        ],
+                        geology: [
+                            {
+                                question: 'چرا در برخی مناطق زمین‌لرزه‌های بیشتری رخ می‌دهد؟',
+                                options: [
+                                    "به دلیل نزدیکی به مرز صفحات تکتونیکی",
+                                    "به دلیل فعالیت‌های انسانی",
+                                    "به دلیل نوع خاک منطقه",
+                                    "به دلیل تغییرات آب و هوایی"
+                                ],
+                                answer: "به دلیل نزدیکی به مرز صفحات تکتونیکی",
+                                hint: "زمین‌لرزه‌ها بیشتر در مرز صفحات تکتونیکی رخ می‌دهند که صفحات به هم برخورد می‌کنند، از هم دور می‌شوند یا در امتداد هم می‌لغزند.",
+                                type: "choice",
+                                topic: "زمین‌شناسی"
+                            }
+                        ]
+                    };
+                    const subjectExercises = exercises[subjectId] || exercises.physics;
+                    return subjectExercises[Math.floor(Math.random() * subjectExercises.length)];
+                }
+            },
+            {
+                name: "حل مسئله",
+                description: "حل مسائل کمی و کاربردی",
+                generateExercise: (subjectId) => {
+                    const exercises = {
+                        physics: [
+                            {
+                                question: 'جسمی به جرم 10 کیلوگرم با نیروی 50 نیوتن کشیده می‌شود. شتاب آن چقدر است؟ (از فرمول F=ma استفاده کنید)',
+                                options: ["0.2 m/s²", "2 m/s²", "5 m/s²", "500 m/s²"],
+                                answer: "5 m/s²",
+                                hint: "از فرمول دوم نیوتن استفاده کنید: F = m × a → a = F/m = 50 N / 10 kg = 5 m/s²",
+                                type: "choice",
+                                topic: "فیزیک"
+                            }
+                        ],
+                        chemistry: [
+                            {
+                                question: 'اگر 36 گرم آب داشته باشیم، چند مول آب داریم؟ (جرم مولی آب 18 گرم بر مول است)',
+                                options: ["0.5 mol", "1 mol", "2 mol", "3 mol"],
+                                answer: "2 mol",
+                                hint: "تعداد مول = جرم / جرم مولی = 36 g / 18 g/mol = 2 mol",
+                                type: "choice",
+                                topic: "شیمی"
+                            }
+                        ],
+                        biology: [
+                            {
+                                question: 'اگر در یک جمعیت 100 تایی، 16 فرد یک صفت مغلوب را نشان دهند، تعداد افراد ناقل چقدر است؟ (فرض کنید جمعیت در تعادل هاردی-واینبرگ است)',
+                                options: ["36", "48", "64", "84"],
+                                answer: "48",
+                                hint: "فرکانس فنوتیپ مغلوب (q²) = 16/100 = 0.16 → q = 0.4 → p = 1 - q = 0.6. فرکانس ناقلین = 2pq = 2 × 0.6 × 0.4 = 0.48. تعداد ناقلین = 0.48 × 100 = 48",
+                                type: "choice",
+                                topic: "زیست‌شناسی"
+                            }
+                        ],
+                        geology: [
+                            {
+                                question: 'اگر سن نیمه‌عمر یک ایزوتوپ 1000 سال باشد و فقط 25% از آن باقی مانده باشد، نمونه چند ساله است؟',
+                                options: ["500 سال", "1000 سال", "2000 سال", "4000 سال"],
+                                answer: "2000 سال",
+                                hint: "25% باقیمانده یعنی دو نیمه‌عمر گذشته است (100% → 50% → 25%). بنابراین سن = 2 × 1000 = 2000 سال",
+                                type: "choice",
+                                topic: "زمین‌شناسی"
+                            }
+                        ]
+                    };
+                    const subjectExercises = exercises[subjectId] || exercises.physics;
+                    return subjectExercises[Math.floor(Math.random() * subjectExercises.length)];
+                }
+            },
+            {
+                name: "ارتباط بین مفاهیم",
+                description: "درک ارتباط بین مفاهیم مختلف علوم",
+                generateExercise: (subjectId) => {
+                    const exercises = {
+                        physics: [
+                            {
+                                question: 'کدام گزینه ارتباط درستی بین مفهوم فیزیکی و کاربرد آن نشان می‌دهد؟',
+                                options: [
+                                    "اصطکاک - کاهش مصرف سوخت خودرو",
+                                    "شارش الکتریسیته - تولید میدان مغناطیسی",
+                                    "انعکاس نور - گرمایش زمین",
+                                    "نیروی گرانش - تشکیل ابرها"
+                                ],
+                                answer: "شارش الکتریسیته - تولید میدان مغناطیسی",
+                                hint: "طبق قانون آمپر، جریان الکتریکی میدان مغناطیسی تولید می‌کند. این اصل اساس کار آهنربای الکتریکی و موتورهای الکتریکی است.",
+                                type: "choice",
+                                topic: "فیزیک"
+                            }
+                        ],
+                        chemistry: [
+                            {
+                                question: 'کدام گزینه ارتباط درستی بین نوع پیوند و ویژگی ماده نشان می‌دهد؟',
+                                options: [
+                                    "پیوند یونی - رسانایی الکتریکی در حالت مذاب",
+                                    "پیوند کووالانسی - نقطه ذوب بسیار بالا",
+                                    "پیوند هیدروژنی - انحلال در حلال‌های غیرقطبی",
+                                    "پیوند فلزی - شکنندگی"
+                                ],
+                                answer: "پیوند یونی - رسانایی الکتریکی در حالت مذاب",
+                                hint: "ترکیبات یونی در حالت مذاب یا محلول، یون‌های آزاد دارند که می‌توانند جریان الکتریسیته را هدایت کنند.",
+                                type: "choice",
+                                topic: "شیمی"
+                            }
+                        ],
+                        biology: [
+                            {
+                                question: 'کدام گزینه ارتباط درستی بین ساختار و عملکرد در سلول نشان می‌دهد؟',
+                                options: [
+                                    "ریبوزوم - تنفس سلولی",
+                                    "میتوکندری - ساخت پروتئین",
+                                    "کلروپلاست - فتوسنتز",
+                                    "هسته - ساخت ATP"
+                                ],
+                                answer: "کلروپلاست - فتوسنتز",
+                                hint: "کلروپلاست اندامک سلولی گیاهان است که با داشتن کلروفیل، نور خورشید را جذب کرده و فرآیند فتوسنتز را انجام می‌دهد.",
+                                type: "choice",
+                                topic: "زیست‌شناسی"
+                            }
+                        ],
+                        geology: [
+                            {
+                                question: 'کدام گزینه ارتباط درستی بین فرآیند زمین‌شناسی و نتیجه آن نشان می‌دهد؟',
+                                options: [
+                                    "فرسایش - تشکیل کوه",
+                                    "آتشفشان - کاهش مواد معدنی خاک",
+                                    "زلزله - حرکت صفحات تکتونیکی",
+                                    "رسوب‌گذاری - تشکیل سنگ‌های آذرین"
+                                ],
+                                answer: "زلزله - حرکت صفحات تکتونیکی",
+                                hint: "زلزله‌ها در نتیجه حرکت ناگهانی صفحات تکتونیکی در امتداد گسل‌ها رخ می‌دهند و انرژی ذخیره شده در سنگ‌ها را آزاد می‌کنند.",
+                                type: "choice",
+                                topic: "زمین‌شناسی"
+                            }
+                        ]
+                    };
+                    const subjectExercises = exercises[subjectId] || exercises.physics;
+                    return subjectExercises[Math.floor(Math.random() * subjectExercises.length)];
+                }
+            },
+            {
+                name: "تفکر انتقادی",
+                description: "تحلیل و ارزیابی اطلاعات علمی",
+                generateExercise: (subjectId) => {
+                    const exercises = {
+                        physics: [
+                            {
+                                question: 'اگر مقاومت یک سیم را سه برابر کنیم، جریان عبوری از آن در یک ولتاژ ثابت چه تغییری می‌کند؟',
+                                options: [
+                                    "سه برابر می‌شود",
+                                    "یک سوم می‌شود",
+                                    "تغییری نمی‌کند",
+                                    "نه برابر می‌شود"
+                                ],
+                                answer: "یک سوم می‌شود",
+                                hint: "طبق قانون اهم (I = V/R)، جریان با مقاومت رابطه عکس دارد. اگر مقاومت سه برابر شود، جریان به یک سوم کاهش می‌یابد (با فرض ولتاژ ثابت).",
+                                type: "choice",
+                                topic: "فیزیک"
+                            }
+                        ],
+                        chemistry: [
+                            {
+                                question: 'اگر غلظت یک واکنش‌دهنده در یک واکنش شیمیایی دو برابر شود، سرعت واکنش چهار برابر شود، واکنش نسبت به آن ماده چه درجه‌ای دارد؟',
+                                options: ["درجه صفر", "درجه یک", "درجه دو", "درجه سه"],
+                                answer: "درجه دو",
+                                hint: "اگر با دو برابر کردن غلظت، سرعت واکنش چهار برابر شود (2² = 4)، واکنش نسبت به آن ماده درجه دو دارد.",
+                                type: "choice",
+                                topic: "شیمی"
+                            }
+                        ],
+                        biology: [
+                            {
+                                question: 'اگر در یک جمعیت، فراوانی آلل مغلوب 0.3 باشد، انتظار داریم چند درصد افراد ناقل باشند؟ (فرض کنید جمعیت در تعادل هاردی-واینبرگ است)',
+                                options: ["9%", "21%", "42%", "51%"],
+                                answer: "42%",
+                                hint: "q = 0.3 → p = 0.7. فرکانس ناقلین = 2pq = 2 × 0.7 × 0.3 = 0.42 یا 42%",
+                                type: "choice",
+                                topic: "زیست‌شناسی"
+                            }
+                        ],
+                        geology: [
+                            {
+                                question: 'اگر در یک منطقه، لایه‌های رسوبی به صورت عمودی قرار گرفته باشند، چه نتیجه‌ای می‌گیریم؟',
+                                options: [
+                                    "چین‌خوردگی شدید رخ داده است",
+                                    "فرسایش زیاد بوده است",
+                                    "آتشفشان فعال بوده است",
+                                    "گسلش رخ نداده است"
+                                ],
+                                answer: "چین‌خوردگی شدید رخ داده است",
+                                hint: "لایه‌های رسوبی معمولاً به صورت افقی تشکیل می‌شوند. قرارگیری عمودی آنها نشان‌دهنده تغییر شکل شدید مانند چین‌خوردگی است.",
+                                type: "choice",
+                                topic: "زمین‌شناسی"
+                            }
+                        ]
+                    };
+                    const subjectExercises = exercises[subjectId] || exercises.physics;
+                    return subjectExercises[Math.floor(Math.random() * subjectExercises.length)];
+                }
+            }
+        ];
+
+        // وضعیت فعلی دانش‌آموز
+        let currentLevel = 0;
+        let currentSubject = 'physics';
+        let correctAnswers = 0;
+        let incorrectAnswers = 0;
+        let totalQuestions = 0;
+        let currentExercise = null;
+        let consecutiveCorrect = 0;
+        let consecutiveIncorrect = 0;
+
+        // عناصر DOM
+        const exerciseText = document.getElementById('exercise-text');
+        const exerciseType = document.getElementById('exercise-type');
+        const exerciseTopic = document.getElementById('exercise-topic');
+        const topicIcon = document.getElementById('topic-icon');
+        const answerInput = document.getElementById('answer-input');
+        const feedback = document.getElementById('feedback');
+        const hintText = document.getElementById('hint-text');
+        const scienceTip = document.getElementById('science-tip');
+        const correctCount = document.getElementById('correct-count');
+        const incorrectCount = document.getElementById('incorrect-count');
+        const levelNumber = document.getElementById('level-number');
+        const levelDisplay = document.getElementById('level-display');
+        const totalQuestionsElement = document.getElementById('total-questions');
+        const currentLevelElement = document.getElementById('current-level');
+        const levelDescription = document.getElementById('level-description');
+        const progressBar = document.getElementById('progress-bar');
+        const submitBtn = document.getElementById('submit-btn');
+        const hintBtn = document.getElementById('hint-btn');
+        const resetBtn = document.getElementById('reset-btn');
+        const optionsContainer = document.getElementById('options-container');
+        const inputContainer = document.getElementById('input-container');
+        const subjectTabs = document.getElementById('subject-tabs');
+        const diagramContainer = document.getElementById('diagram-container');
+
+        // ایجاد تب‌های موضوعات درسی
+        function createSubjectTabs() {
+            subjectTabs.innerHTML = '';
+            
+            subjects.forEach(subject => {
+                const tab = document.createElement('div');
+                tab.className = 'subject-tab';
+                if (subject.id === currentSubject) {
+                    tab.classList.add('active');
+                }
+                tab.innerHTML = `${subject.icon} ${subject.name}`;
+                tab.dataset.subject = subject.id;
+                tab.style.borderColor = subject.color;
+                
+                tab.addEventListener('click', () => {
+                    // حذف کلاس active از همه تب‌ها
+                    document.querySelectorAll('.subject-tab').forEach(t => {
+                        t.classList.remove('active');
+                    });
+                    
+                    // اضافه کردن کلاس active به تب انتخاب شده
+                    tab.classList.add('active');
+                    
+                    // تغییر موضوع
+                    currentSubject = subject.id;
+                    
+                    // تغییر رنگ و آیکون
+                    const subjectData = subjects.find(s => s.id === currentSubject);
+                    topicIcon.textContent = subjectData.icon;
+                    exerciseTopic.textContent = subjectData.name;
+                    
+                    // تولید تمرین جدید از موضوع انتخاب شده
+                    generateNewExercise();
+                });
+                
+                subjectTabs.appendChild(tab);
+            });
+        }
+
+        // تولید تمرین جدید
+        function generateNewExercise() {
+            if (!levels[currentLevel]) {
+                currentLevel = 0; // برگشت به سطح اول اگر سطح معتبر نباشد
+            }
+            
+            currentExercise = levels[currentLevel].generateExercise(currentSubject);
+            
+            if (!currentExercise) {
+                // اگر تمرینی وجود نداشت، یک تمرین پیش‌فرض ایجاد کن
+                currentExercise = {
+                    question: 'کدام گزینه در مورد ویژگی‌های فلزات صحیح است؟',
+                    options: ["رسانای جریان الکتریسیته هستند", "نارسانا هستند", "شکننده هستند", "نقطه ذوب پایینی دارند"],
+                    answer: "رسانای جریان الکتریسیته هستند",
+                    hint: "فلزات معمولاً رسانای خوب جریان الکتریسیته و گرما هستند.",
+                    type: "choice",
+                    topic: "فیزیک"
+                };
+            }
+            
+            exerciseText.textContent = currentExercise.question;
+            
+            // تنظیم موضوع و آیکون
+            const subjectData = subjects.find(s => s.id === currentSubject);
+            if (subjectData) {
+                topicIcon.textContent = subjectData.icon;
+                exerciseTopic.textContent = currentExercise.topic || subjectData.name;
+            }
+            
+            // پاک کردن گزینه‌های قبلی
+            optionsContainer.innerHTML = '';
+            inputContainer.style.display = 'none';
+            diagramContainer.style.display = 'none';
+            scienceTip.style.display = 'none';
+            
+            // نمایش گزینه‌ها یا جعبه متن
+            if (currentExercise.type === "choice") {
+                optionsContainer.style.display = "grid";
+                currentExercise.options.forEach(option => {
+                    const button = document.createElement('button');
+                    button.className = 'option-btn';
+                    button.textContent = option;
+                    button.addEventListener('click', () => selectOption(option, button));
+                    optionsContainer.appendChild(button);
+                });
+            } else if (currentExercise.type === "text") {
+                optionsContainer.style.display = "none";
+                inputContainer.style.display = "block";
+                answerInput.value = '';
+                answerInput.focus();
+            }
+            
+            // نمایش نکته علمی (به صورت تصادفی)
+            if (Math.random() > 0.7) {
+                displayScienceTip();
+            }
+            
+            feedback.className = 'feedback';
+            feedback.style.display = 'none';
+            hintText.style.display = 'none';
+            
+            // به‌روزرسانی نمایش سطح
+            if (levels[currentLevel]) {
+                currentLevelElement.textContent = levels[currentLevel].name;
+                levelDescription.textContent = levels[currentLevel].description;
+                levelNumber.textContent = currentLevel + 1;
+                levelDisplay.textContent = currentLevel + 1;
+            }
+            
+            // به‌روزرسانی نوار پیشرفت
+            updateProgressBar();
+            
+            // بازنشانی انتخاب گزینه‌ها
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.style.backgroundColor = 'white';
+                btn.style.color = '#4a148c';
+                btn.style.borderColor = '#d1c4e9';
+            });
+        }
+
+        // نمایش نکته علمی
+        function displayScienceTip() {
+            const tips = [
+                "🌍 دانستنی: 70% سطح زمین را آب پوشانده است.",
+                "🧠 جالب است: مغز انسان حدود 2% وزن بدن را تشکیل می‌دهد اما 20% انرژی بدن را مصرف می‌کند.",
+                "⚡ نکته: سریع‌ترین جانور خشکی یوزپلنگ است که می‌تواند تا 120 کیلومتر بر ساعت سرعت بگیرد.",
+                "💎 دانستنی: الماس و گرافیت هر دو از کربن خالص ساخته شده‌اند اما ساختار بلوری متفاوتی دارند.",
+                "🌿 نکته علمی: گیاهان در فرآیند فتوسنتز، دی‌اکسید کربن را جذب و اکسیژن آزاد می‌کنند.",
+                "❤️ جالب است: قلب انسان در طول عمر متوسط حدود 2.5 میلیارد بار می‌تپد.",
+                "☀️ دانستنی: نور خورشید حدود 8 دقیقه و 20 ثانیه طول می‌کشد تا به زمین برسد.",
+                "💨 نکته: عنصر اکسیژن حدود 46% پوسته زمین، 21% جو و 85% اقیانوس‌ها را تشکیل می‌دهد."
+            ];
+            
+            scienceTip.textContent = tips[Math.floor(Math.random() * tips.length)];
+            scienceTip.style.display = 'block';
+        }
+
+        // انتخاب گزینه
+        function selectOption(option, button) {
+            // بازنشانی رنگ همه گزینه‌ها
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.style.backgroundColor = 'white';
+                btn.style.color = '#4a148c';
+                btn.style.borderColor = '#d1c4e9';
+            });
+            
+            // رنگ کردن گزینه انتخاب شده
+            button.style.backgroundColor = '#f3e5f5';
+            button.style.color = '#6a1b9a';
+            button.style.borderColor = '#9c27b0';
+            
+            // ذخیره انتخاب
+            currentExercise.userAnswer = option;
+        }
+
+        // به‌روزرسانی نوار پیشرفت
+        function updateProgressBar() {
+            if (levels.length > 0) {
+                const progress = ((currentLevel + 1) / levels.length) * 100;
+                progressBar.style.width = `${progress}%`;
+            }
+        }
+
+        // بررسی پاسخ
+        function checkAnswer() {
+            let userAnswer;
+            
+            if (currentExercise.type === "choice") {
+                if (!currentExercise.userAnswer) {
+                    feedback.textContent = "⚠️ لطفاً یک گزینه انتخاب کنید!";
+                    feedback.className = "feedback incorrect";
+                    feedback.style.display = "block";
+                    return;
+                }
+                userAnswer = currentExercise.userAnswer;
+            } else if (currentExercise.type === "text") {
+                userAnswer = answerInput.value.trim();
+                if (!userAnswer) {
+                    feedback.textContent = "⚠️ لطفاً پاسخ خود را وارد کنید!";
+                    feedback.className = "feedback incorrect";
+                    feedback.style.display = "block";
+                    return;
+                }
+            } else {
+                feedback.textContent = "⚠️ نوع سوال مشخص نیست!";
+                feedback.className = "feedback incorrect";
+                feedback.style.display = "block";
+                return;
+            }
+            
+            totalQuestions++;
+            totalQuestionsElement.textContent = totalQuestions;
+            
+            // نرمال سازی پاسخ
+            const normalizedUserAnswer = userAnswer.toString().replace(/\s+/g, ' ').trim().toLowerCase();
+            const normalizedCorrectAnswer = currentExercise.answer.toString().replace(/\s+/g, ' ').trim().toLowerCase();
+            
+            if (normalizedUserAnswer === normalizedCorrectAnswer) {
+                // پاسخ صحیح
+                feedback.textContent = "🎉 آفرین! پاسخ شما صحیح است.";
+                feedback.className = "feedback correct";
+                correctAnswers++;
+                correctCount.textContent = correctAnswers;
+                consecutiveCorrect++;
+                consecutiveIncorrect = 0;
+                
+                // اگر دانش‌آموز ۳ پاسخ صحیح پشت سر هم داد، به سطح بالاتر می‌رود
+                if (consecutiveCorrect >= 3 && currentLevel < levels.length - 1) {
+                    currentLevel++;
+                    consecutiveCorrect = 0;
+                    feedback.textContent += " 🚀 تبریک! شما به سطح بالاتر ارتقا یافتید!";
+                }
+            } else {
+                // پاسخ اشتباه
+                feedback.textContent = `✏️ پاسخ صحیح: ${currentExercise.answer}`;
+                if (currentExercise.type === "text") {
+                    feedback.textContent += `. پاسخ شما: ${userAnswer}`;
+                }
+                feedback.className = "feedback incorrect";
+                incorrectAnswers++;
+                incorrectCount.textContent = incorrectAnswers;
+                consecutiveIncorrect++;
+                consecutiveCorrect = 0;
+                
+                // اگر دانش‌آموز ۲ پاسخ اشتباه پشت سر هم داد، به سطح پایین‌تر می‌رود
+                if (consecutiveIncorrect >= 2 && currentLevel > 0) {
+                    currentLevel--;
+                    consecutiveIncorrect = 0;
+                    feedback.textContent += " 📚 برای تمرین بیشتر، یک سطح پایین‌تر می‌روید.";
+                }
+            }
+            
+            feedback.style.display = "block";
+            
+            // غیرفعال کردن گزینه‌ها بعد از پاسخ
+            if (currentExercise.type === "choice") {
+                document.querySelectorAll('.option-btn').forEach(btn => {
+                    btn.style.pointerEvents = 'none';
+                    if (btn.textContent === currentExercise.answer) {
+                        btn.style.backgroundColor = '#e8f5e9';
+                        btn.style.color = '#2e7d32';
+                        btn.style.borderColor = '#4caf50';
+                    } else if (btn.textContent === currentExercise.userAnswer && currentExercise.userAnswer !== currentExercise.answer) {
+                        btn.style.backgroundColor = '#ffebee';
+                        btn.style.color = '#c62828';
+                        btn.style.borderColor = '#f44336';
+                    }
+                });
+            }
+            
+            // تولید تمرین جدید بعد از ۳ ثانیه
+            setTimeout(generateNewExercise, 3000);
+        }
+
+        // نمایش راهنمایی
+        function showHint() {
+            if (currentExercise && currentExercise.hint) {
+                hintText.textContent = currentExercise.hint;
+                hintText.style.display = "block";
+            } else {
+                hintText.textContent = "⚠️ راهنمایی برای این سوال موجود نیست.";
+                hintText.className = "hint";
+                hintText.style.display = "block";
+            }
+        }
+
+        // بازنشانی برنامه
+        function resetProgram() {
+            if (confirm("آیا مطمئن هستید که می‌خواهید از ابتدا شروع کنید؟ تمام پیشرفت شما ذخیره نخواهد شد.")) {
+                currentLevel = 0;
+                currentSubject = 'physics';
+                correctAnswers = 0;
+                incorrectAnswers = 0;
+                totalQuestions = 0;
+                consecutiveCorrect = 0;
+                consecutiveIncorrect = 0;
+                
+                correctCount.textContent = "0";
+                incorrectCount.textContent = "0";
+                totalQuestionsElement.textContent = "0";
+                
+                // بازنشانی تب‌ها
+                createSubjectTabs();
+                
+                generateNewExercise();
+            }
+        }
+
+        // رویدادهای دکمه‌ها
+        submitBtn.addEventListener('click', checkAnswer);
+        hintBtn.addEventListener('click', showHint);
+        resetBtn.addEventListener('click', resetProgram);
+
+        // امکان فشار دادن کلید Enter برای بررسی پاسخ
+        answerInput.addEventListener('keyup', function(event) {
+            if (event.key === 'Enter') {
+                checkAnswer();
+            }
+        });
+
+        // شروع برنامه
+        createSubjectTabs();
+        generateNewExercise();
+    </script>
+</body>
+</html>
